@@ -1,0 +1,17 @@
+name: ja_bank
+description: J A BANK - virtual banking simulator for Android.
+publish_to: 'none'
+version: 1.1.0+2
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  shared_preferences: ^2.3.2
+  uuid: ^4.5.1
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+flutter:
+  uses-material-design: true
