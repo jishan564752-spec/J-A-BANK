@@ -3,16 +3,12 @@ name: J A BANK Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Flutter
@@ -20,14 +16,14 @@ jobs:
         with:
           channel: stable
 
-      - name: Create Android project files
-        run: flutter create --platforms=android --project-name ja_bank --org com.jabank .
-
-      - name: Get dependencies
-        run: flutter pub get
+      - name: Check Flutter
+        run: flutter --version
 
       - name: Build APK
-        run: flutter build apk --release
+        run: |
+          flutter create --platforms=android --project-name ja_bank --org com.jabank .
+          flutter pub get
+          flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
