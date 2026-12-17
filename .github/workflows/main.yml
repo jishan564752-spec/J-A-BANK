@@ -1,0 +1,12 @@
+
+name: J A BANK Build
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Welcome
+        run: echo "J A BANK project started!"
